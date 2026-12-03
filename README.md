@@ -16,63 +16,63 @@ The ranking score blends the rating with a resume measure, which is wins above w
 
 ## Choosing the settings
 
-The settings were fit twice. The first fit used game results: ratings through week g predict the games of week g+1, scored by log-loss over 225 games involving a top-group team. The second fit matched the AP poll. Each was then scored on weeks it had not been fit on: one week is held out, the settings are refit on the rest, and that week is predicted.
+The settings were fit twice. The first fit used game results: ratings through week g predict the games of week g+1, scored by log-loss over 347 games involving a top-group team. The second fit matched the AP poll. Each was then scored on weeks it had not been fit on: one week is held out, the settings are refit on the rest, and that week is predicted.
 
 | Settings | Mean held-out log-loss |
 |---|---|
-| Fit to game results | 0.599 |
-| Hand-picked defaults | 0.609 |
-| Fit to the AP poll | 0.658 |
+| Fit to game results | 0.617 |
+| Hand-picked defaults | 0.629 |
+| Fit to the AP poll | 0.682 |
 
 These settings belong to the margin rating, and they were fit before the points rating was added. A coin flip scores 0.693 and lower is better. The AP fit matches the poll more closely and predicts games worse, which is why the game-results fit is the one in use (`fitted_params.json`). The AP fit is kept for comparison in `fitted_params_ap.json`.
 
-## Rankings through week 11, 2026
+## Rankings through week 13, 2026
 
 | # | Team | Record |
 |---|------|--------|
-| 1 | Utah (Big 12) | 10-0 |
-| 2 | Georgia (SEC) | 9-1 |
-| 3 | Miami (ACC) | 9-1 |
-| 4 | Notre Dame | 9-1 |
-| 5 | Alabama (SEC) | 8-2 |
-| 6 | Wake Forest (ACC) | 9-1 |
-| 7 | Texas Tech (Big 12) | 9-1 |
-| 8 | BYU (Big 12) | 8-2 |
-| 9 | Indiana (Big Ten) | 9-1 |
-| 10 | UCLA (Big Ten) | 10-0 |
+| 1 | Georgia (SEC) | 11-1 |
+| 2 | Utah (Big 12) | 12-0 |
+| 3 | Notre Dame | 11-1 |
+| 4 | Wake Forest (ACC) | 11-1 |
+| 5 | Texas Tech (Big 12) | 11-1 |
+| 6 | Texas (SEC) | 10-2 |
+| 7 | Miami (ACC) | 11-1 |
+| 8 | BYU (Big 12) | 10-2 |
+| 9 | Tennessee (SEC) | 10-2 |
+| 10 | Iowa (Big Ten) | 10-2 |
 
 <!-- ap:start -->
-## AP Top 25 and the board, through week 11
+## AP Top 25 and the board, through week 13
 
-The AP poll released after week 10 games, with the board's rank for each team. A team outside the Power Four group has no board rank. A positive gap means the board has the team higher.
+The AP poll released after week 13 games, with the board's rank for each team. A team outside the Power Four group has no board rank. A positive gap means the board has the team higher.
 
 | AP | Team | Board | Gap |
 |---|------|-------|-----|
-| 1 | Georgia | 2 | -1 |
-| 2 | Utah | 1 | +1 |
-| 3 | Notre Dame | 4 | -1 |
-| 4 | UCLA | 10 | -6 |
-| 5 | Miami | 3 | +2 |
-| 6 | Indiana | 9 | -3 |
-| 7 | Alabama | 5 | +2 |
-| 8 | Texas | 11 | -3 |
-| 9 | Tennessee | 12 | -3 |
-| 10 | Texas Tech | 7 | +3 |
-| 11 | Wake Forest | 6 | +5 |
-| 12 | BYU | 8 | +4 |
-| 13 | Kentucky | 24 | -11 |
-| 14 | Houston | 22 | -8 |
-| 15 | USC | 20 | -5 |
-| 16 | Iowa | 16 | 0 |
-| 17 | Boise State | - | - |
-| 18 | Oregon | 17 | +1 |
-| 19 | Ole Miss | 15 | +4 |
-| 20 | South Carolina | 34 | -14 |
-| 21 | Ohio State | 13 | +8 |
-| 22 | Arizona | 14 | +8 |
-| 23 | New Mexico | - | - |
-| 24 | LSU | 19 | +5 |
-| 25 | SMU | 31 | -6 |
+| 1 | Georgia | 1 | 0 |
+| 2 | Utah | 2 | 0 |
+| 3 | Notre Dame | 3 | 0 |
+| 4 | Miami | 7 | -3 |
+| 5 | Texas | 6 | -1 |
+| 6 | Tennessee | 9 | -3 |
+| 7 | Wake Forest | 4 | +3 |
+| 8 | Texas Tech | 5 | +3 |
+| 9 | BYU | 8 | +1 |
+| 10 | Indiana | 11 | -1 |
+| 11 | Iowa | 10 | +1 |
+| 12 | USC | 16 | -4 |
+| 13 | Alabama | 12 | +1 |
+| 14 | Arizona | 14 | 0 |
+| 15 | UCLA | 23 | -8 |
+| 16 | Houston | 20 | -4 |
+| 17 | Oklahoma | 19 | -2 |
+| 18 | Florida | 22 | -4 |
+| 19 | Washington | 24 | -5 |
+| 20 | Ohio State | 13 | +7 |
+| 21 | Oregon | 17 | +4 |
+| 22 | Liberty | - | - |
+| 23 | Boise State | - | - |
+| 24 | Ole Miss | 15 | +9 |
+| 25 | Auburn | 18 | +7 |
 <!-- ap:end -->
 
 The weekly tables, schedule strength included, and the history of the fitted settings are in `outputs/2026/`. What the model leaves out is in [docs/gaps.md](docs/gaps.md).
@@ -83,7 +83,7 @@ The weekly tables, schedule strength included, and the history of the fitted set
 pip install -r requirements.txt
 cp .env.example .env              # add a free key from collegefootballdata.com/key
 python season_history.py --year 2026
-python fit_to_games.py --year 2026 --through 11
+python fit_to_games.py --year 2026 --through 13
 python research/rule_eval.py      # the walk-forward test behind the blend
 python tests/test_synthetic.py    # made-up seasons with known strengths, no key needed
 ```

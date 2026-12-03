@@ -1,19 +1,19 @@
 {
-  "through_week": 7,
+  "through_week": 11,
   "year": 2026,
   "source": "game results",
   "params": {
-    "group_game_weight": 1.5777,
+    "group_game_weight": 1.0062,
     "nonp4_win_weight": 0.0,
-    "k": 4.2977,
-    "tau": 7.5168,
-    "kappa0": 7.8642,
-    "prior_shrink": 1.0338,
-    "hfa_scale": 1.9269,
-    "upset_bonus": 0.582,
+    "k": 4.0348,
+    "tau": 8.7797,
+    "kappa0": 7.7372,
+    "prior_shrink": 1.0025,
+    "hfa_scale": 1.8734,
+    "upset_bonus": 0.0251,
     "beta_late": 0.5,
-    "sigma_g": 13.2321
+    "sigma_g": 12.0036
   },
-  "logloss_default": 0.6022,
-  "logloss_fit": 0.5654
+  "logloss_default": 0.6219,
+  "logloss_fit": 0.5922
 }

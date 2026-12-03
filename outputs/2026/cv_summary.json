@@ -1,8 +1,8 @@
 {
-  "through_week": 7,
-  "n_games": 225,
-  "weeks": 6,
-  "fitted": 0.5988,
-  "defaults": 0.6085,
-  "ap_fitted": 0.6577
+  "through_week": 11,
+  "n_games": 347,
+  "weeks": 10,
+  "fitted": 0.6174,
+  "defaults": 0.6295,
+  "ap_fitted": 0.6824
 }
